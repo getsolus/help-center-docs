@@ -15,6 +15,12 @@ type DocImg = {
 
 export type DocSection = PropSidebarItemLink & DocImg;
 
+export interface Desktop {
+  name: string;
+  subtitle?: string;
+  href: string;
+};
+
 export type Edition = {
   name: string;
   url: string;
