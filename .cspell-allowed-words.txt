@@ -1,4 +1,9 @@
 COLORTERM
+Appindicatorsupport
+Greetd
+Luciole
+Noctalia
+Speedinator
 abcm
 absl
 acpi
@@ -142,6 +147,7 @@ gotopkg
 gotosoluspkgs
 gpasswd
 gperf
+greetd
 gssapi
 gwenview
 gwenviewrc
