@@ -23,7 +23,7 @@ sudo eopkg install dux-shell
 To get the complete suite of applications, run:
 
 ```bash
-sudo eopkg install dux-shell dux-calender dux-edit dux-files dux-greeter dux-icons dux-gop dux-search
+sudo eopkg install dux-shell dux-calendar dux-edit dux-files dux-greeter dux-icons dux-gop dux-search
 ```
 
 ## Starting Dux Desktop
