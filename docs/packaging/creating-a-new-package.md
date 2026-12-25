@@ -99,6 +99,7 @@ For this example, we need to fix the following:
 - In the `install` key, we can't use the `%make_install` macro for this package. The files are installed in their correct locations individually.
     - The `%install_file` macro installs a file to a target location with the correct permissions.
     - The `%install_bin` macro installs the binary to the binary directory with the correct permissions.
+- Install the upstream license file(s) with the `%install_license` macro. This is mandatory for all packages: every package must ship its license files, which `%install_license` places in `/usr/share/licenses/<package>/`. For `tree`, the license is in the `LICENSE` file.
 
 After updating the file, it will now look like:
 
@@ -120,11 +121,22 @@ build      : |
 install    : |
     %install_file $workdir/doc/tree.1 $installdir/usr/share/man/man1/tree.1
     %install_bin $workdir/tree
+    %install_license LICENSE
 ```
 
 To read more about finding and including dependencies and other parts of `package.yml` please see [Packaging Practices](packaging-practices.md).
 
 Understanding how to translate source code into a good `package.yml` file is the heart of packaging. If you are stumped, or have questions, **ask for help in our Solus Packaging room on [Matrix](/docs/user/contributing/getting-involved#matrix-chat).**
+
+## Check the `monitoring.yaml` file
+
+Along with `package.yml`, `go-task new` creates a `monitoring.yaml` file in the same directory and tries to fill it in from [release-monitoring.org](https://release-monitoring.org) and [cpe-guesser.cve-search.org](https://cpe-guesser.cve-search.org). Like the generated `package.yml`, it is a starting point, so check it before you build:
+
+- Make sure the `releases` `id` is the Anitya ID of the right project, and add the `rss` feed if upstream has one.
+- Check the `security` `cpe` value. If no data can be found for a field, set it to `~`.
+- Remove the template comments, except the CPE check date if no CPE was found.
+
+See [monitoring.yaml](monitoring.yaml.md) for what each field means and how to find the right values.
 
 ## Build the package
 
@@ -139,6 +151,7 @@ Once the build completes, your directory should now include the following files:
 ```text
 ├── abi_used_libs
 ├── abi_used_symbols
+├── monitoring.yaml
 ├── package.yml
 ├── pspec_x86_64.xml
 └── tree-2.1.1-1-1-x86_64.eopkg
